@@ -23,7 +23,7 @@ async def lifespan(app):
     if not is_serverless(): pool.submit(vision.warmup)
     yield
 
-app=FastAPI(title='SolarShift',version='1.0.0',lifespan=lifespan)
+app=FastAPI(title='Harness the Sky',version='1.0.0',lifespan=lifespan)
 
 @app.middleware('http')
 async def response_headers(request,call_next):
