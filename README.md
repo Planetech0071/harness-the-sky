@@ -18,7 +18,10 @@ Solo developer: **Planetech0071**. Original project code created on October 11, 
 
 ## Try it
 
-**Live app:** https://harness-the-sky.vercel.app  
+No sign-in is required to try the live demo.
+
+**Live app:** https://harness-the-sky.vercel.app
+
 **Source:** https://github.com/Planetech0071/harness-the-sky
 
 1. Choose Davis or Sacramento, or upload a JPG, PNG or WEBP aerial photograph.
