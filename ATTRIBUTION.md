@@ -1,6 +1,6 @@
 # Resources and licenses
 
-SolarShift's original source code is MIT licensed. That license does not replace third-party licenses.
+Harness the Sky's original source code is MIT licensed. That license does not replace third-party licenses.
 
 ## Building model
 
@@ -9,7 +9,7 @@ SolarShift's original source code is MIT licensed. That license does not replace
 - Pinned revision: `05b80dce9a57701724ad6a0fc052827c8b724257`.
 - RF-DETR: https://github.com/roboflow/rf-detr
 - Transformers: https://github.com/huggingface/transformers — Apache 2.0.
-- Weights are downloaded at setup/startup and are excluded from Git. No model was trained by this project. The publisher's reported metrics are not SolarShift benchmark results.
+- Weights are downloaded at setup/startup and are excluded from Git. No model was trained by this project. The publisher's reported metrics are not Harness the Sky benchmark results.
 
 ## Aerial samples
 
@@ -20,7 +20,7 @@ SolarShift's original source code is MIT licensed. That license does not replace
 - Usage FAQ: https://www.usgs.gov/faqs/are-there-any-costs-or-restrictions-usage-data-downloaded-national-map
 - Exact URLs, centers, projected bounding boxes, dimensions and ground scales: `public/samples/index.json`.
 - `scripts/fetch_samples.py` reproduces downloads. Both scenes span approximately 220 × 165 ground meters, are north-up and contain 1200 × 900 display pixels. Export resampling does not improve the imagery's native resolution. The physical ground scale uses the local Web Mercator cosine correction; small-area distortion is negligible for this preliminary example.
-- These scenes can contain existing panels. SolarShift estimates total potential capacity under coverage assumptions, not additional capacity after subtracting an existing installation.
+- These scenes can contain existing panels. Harness the Sky estimates total potential capacity under coverage assumptions, not additional capacity after subtracting an existing installation.
 
 No AI-generated aerial photograph or manually supplied building detection is used. Screenshots show actual app output.
 
@@ -32,5 +32,5 @@ No AI-generated aerial photograph or manually supplied building detection is use
 - NumPy: BSD 3-Clause; pandas: BSD 3-Clause; Shapely: BSD 3-Clause.
 - FastAPI: MIT; Uvicorn: BSD 3-Clause; Pillow: HPND; Pydantic: MIT.
 - DM Sans and Space Grotesk: SIL Open Font License, served by Google Fonts with system-font fallbacks.
-- SolarShift SVG logo: original code-created asset, MIT.
+- Harness the Sky SVG logo: original code-created asset, MIT.
 - OpenAI Codex assisted source creation, research, debugging, documentation and UI verification. No paid image-analysis or multimodal API is used at runtime.
