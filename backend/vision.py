@@ -21,7 +21,7 @@ def load_model():
     set_client_factory(lambda: httpx.Client(verify=ssl.create_default_context(),follow_redirects=True,timeout=120))
     local=ROOT/'models'/'buildings'
     source=str(local) if (local/'model.safetensors').exists() else MODEL_ID
-    _device='cuda' if torch.cuda.is_available() and os.getenv('SOLARSHIFT_CPU')!='1' else 'cpu'
+    _device='cuda' if torch.cuda.is_available() and os.getenv('HARNESS_THE_SKY_CPU', os.getenv('SOLARSHIFT_CPU'))!='1' else 'cpu'
     torch.set_num_threads(min(4,os.cpu_count() or 1))
     processor=AutoImageProcessor.from_pretrained(source,revision=MODEL_REVISION)
     model=RfDetrForInstanceSegmentation.from_pretrained(source,revision=MODEL_REVISION).to(_device).eval()

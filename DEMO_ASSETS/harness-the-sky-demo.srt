@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:15,000
-SOLARSHIFT
+HARNESS THE SKY
 Turn any rooftop into solar intelligence.
 
 2
@@ -41,4 +41,4 @@ Preliminary clear-sky planning; weather and unknown structures are excluded.
 9
 00:02:25,000 --> 00:02:40,000
 Real segmentation. Editable geometry. Solar physics.
-github.com/Planetech0071/SolarShift
+github.com/Planetech0071/harness-the-sky

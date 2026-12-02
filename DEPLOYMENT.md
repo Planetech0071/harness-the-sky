@@ -1,14 +1,14 @@
 # Deployment
 
-SolarShift is one HTTP service: frontend plus FastAPI analysis. No paid keys are needed. Model weights are public and cached locally.
+Harness the Sky is one HTTP service: frontend plus FastAPI analysis. No paid keys are needed. Model weights are public and cached locally.
 
 ## Published links
 
-- Production app: https://solarshift-seven.vercel.app
-- Public source: https://github.com/Planetech0071/SolarShift
+- Production app: https://harness-the-sky.vercel.app
+- Public source: https://github.com/Planetech0071/harness-the-sky
 - Production branch: `codex/solarshift`
 
-GitHub is connected to the separate SolarShift Vercel project. A push to the production branch starts a new production build. Deployment credentials, local environments, uploads and model caches are excluded from the source repository.
+GitHub is connected to the separate Harness the Sky Vercel project. A push to the production branch starts a new production build. Deployment credentials, local environments, uploads and model caches are excluded from the source repository.
 
 Verified publicly on October 11, 2026 (Europe/Rome): both real sample analyses completed with 13 and 38 roof candidates, positive daytime energy and zero nighttime output. The browser timeline and rooftop results also passed. See `TEST_RESULTS.md` for measured results.
 
@@ -20,7 +20,7 @@ On Vercel, image analysis completes inside its request and returns the result di
 
 Vercel requests have a 4.5 MB payload limit. Hosted uploads are limited to 4 MB to leave room for multipart headers; local uploads remain limited to 20 MB. Cold CPU inference takes longer than the local warm GPU measurements. The function and browser allow up to 300 seconds for analysis.
 
-Deploy from this directory using a separate SolarShift Vercel project:
+Deploy from this directory using a separate Harness the Sky Vercel project:
 
 ```sh
 vercel deploy --prod --yes
@@ -37,7 +37,7 @@ Run `start.ps1` on Windows or the commands in README. Open http://127.0.0.1:8000
 The repository includes a Dockerfile, CPU dependencies, pinned model revision and README metadata for port 7860. A Hugging Face account is required; no credential was available in this environment, so a persistent Space was not published.
 
 1. Sign in to https://huggingface.co/new-space.
-2. Create a public Space called **SolarShift**, choose **Docker** and free **CPU Basic** hardware. Review the current free-tier settings before creating it.
+2. Create a public Space called **Harness the Sky**, choose **Docker** and free **CPU Basic** hardware. Review the current free-tier settings before creating it.
 3. Copy this repository's tracked files into the Space repository and push. Do not copy `.venv`, `runtime`, credentials or model caches. The Docker build downloads the pinned model.
 4. Wait for Running. Visit `/api/health` on the Space's app URL; confirm `vision.ready` is true.
 5. Analyze both samples and move the timeline. CPU inference is slower than the measured local GPU examples. Free Spaces can sleep when idle; warm it before judging.
@@ -46,8 +46,8 @@ The repository includes a Dockerfile, CPU dependencies, pinned model revision an
 Container commands:
 
 ```sh
-docker build -t solarshift .
-docker run --rm -p 7860:7860 solarshift
+docker build -t harness-the-sky .
+docker run --rm -p 7860:7860 harness-the-sky
 ```
 
 The container configuration was prepared; no Docker build or cloud deployment is claimed unless recorded in TEST_RESULTS.md.
@@ -68,4 +68,4 @@ During the initial build, localhost.run established SSH forwarding but the publi
 
 ## GitHub
 
-The source repository is public at https://github.com/Planetech0071/SolarShift. Public GitHub publication is checked independently of cloud hosting. SolarShift uses its own Vercel project and does not replace the existing Shieldio deployment.
+The source repository is public at https://github.com/Planetech0071/harness-the-sky. Public GitHub publication is checked independently of cloud hosting. Harness the Sky uses its own Vercel project and does not replace the existing Shieldio deployment.

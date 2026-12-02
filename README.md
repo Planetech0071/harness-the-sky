@@ -1,5 +1,5 @@
 ---
-title: SolarShift
+title: Harness the Sky
 emoji: ☀️
 colorFrom: yellow
 colorTo: gray
@@ -8,7 +8,7 @@ app_port: 7860
 license: mit
 ---
 
-# SolarShift
+# Harness the Sky
 
 **Turn any rooftop into solar intelligence.**
 
@@ -18,8 +18,11 @@ Solo developer: **Planetech0071**. Original project code created on October 11, 
 
 ## Try it
 
-**Live app:** https://solarshift-seven.vercel.app  
-**Source:** https://github.com/Planetech0071/SolarShift
+No sign-in is required to try the live demo.
+
+**Live app:** https://harness-the-sky.vercel.app
+
+**Source:** https://github.com/Planetech0071/harness-the-sky
 
 1. Choose Davis or Sacramento, or upload a JPG, PNG or WEBP aerial photograph.
 2. Click **Analyze location**. The backend runs actual RF-DETR instance segmentation; no sample polygons are substituted.
@@ -42,7 +45,7 @@ Open http://127.0.0.1:8000. Alternatively:
 .\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-For a fresh checkout, `start.ps1` creates a virtual environment and installs CPU PyTorch plus the pinned dependencies. CUDA is optional; if a compatible GPU build of PyTorch is already installed in your environment, SolarShift selects it automatically. Set `SOLARSHIFT_CPU=1` to force CPU. No keys or accounts are needed to run the app. The first run downloads approximately 142 MB of publicly available model weights; wait for **Vision engine ready** before recording.
+For a fresh checkout, `start.ps1` creates a virtual environment and installs CPU PyTorch plus the pinned dependencies. CUDA is optional; if a compatible GPU build of PyTorch is already installed in your environment, Harness the Sky selects it automatically. Set `HARNESS_THE_SKY_CPU=1` to force CPU. No keys or accounts are needed to run the app. The first run downloads approximately 142 MB of publicly available model weights; wait for **Vision engine ready** before recording.
 
 ## Start on Linux / macOS
 
@@ -58,8 +61,8 @@ python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 There is no frontend build step. The modular browser application uses JavaScript ES modules, semantic HTML, CSS, Canvas and SVG. This keeps the demo deployable as one Python service. For development, add `--reload`. For a public container:
 
 ```sh
-docker build -t solarshift .
-docker run --rm -p 7860:7860 solarshift
+docker build -t harness-the-sky .
+docker run --rm -p 7860:7860 harness-the-sky
 ```
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for free hosting and the current live-demo state.

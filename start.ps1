@@ -6,5 +6,5 @@ if (-not (Test-Path -LiteralPath '.venv\Scripts\python.exe')) {
     & '.venv\Scripts\python.exe' -m pip install -r requirements.txt
     if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 }
-Write-Host 'SolarShift is starting at http://127.0.0.1:8000'
+Write-Host 'Harness the Sky is starting at http://127.0.0.1:8000'
 & '.venv\Scripts\python.exe' -m uvicorn backend.app:app --host 127.0.0.1 --port 8000

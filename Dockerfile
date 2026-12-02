@@ -1,5 +1,5 @@
 FROM python:3.12-slim
-ENV PYTHONUNBUFFERED=1 SOLARSHIFT_CPU=1 HF_HOME=/app/.cache/huggingface
+ENV PYTHONUNBUFFERED=1 HARNESS_THE_SKY_CPU=1 HF_HOME=/app/.cache/huggingface
 WORKDIR /app
 RUN useradd -m -u 1000 appuser
 COPY requirements.txt .

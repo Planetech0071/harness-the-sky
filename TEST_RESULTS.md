@@ -24,7 +24,7 @@ A 390 px wide same-origin iframe checked the narrow layout and sample analysis. 
 
 ## Public Vercel verification
 
-Verified on October 11, 2026 (Europe/Rome) at https://solarshift-seven.vercel.app without an authentication header. The production page, sample manifest, sample images and health endpoint were accessible. Corrupt upload returned 422.
+Verified on October 11, 2026 (Europe/Rome) at the previous production URL without an authentication header. The production page, sample manifest, sample images and health endpoint were accessible. Corrupt upload returned 422.
 
 | Sample | Actual roof candidates | CPU inference | Full hosted workflow |
 | --- | ---: | ---: | ---: |
@@ -39,7 +39,7 @@ The first deployment exposed a missing runtime `public/` directory. The fix lets
 
 ## Demo
 
-`DEMO_ASSETS/SolarShift-demo.mp4` is a 160-second, captioned silent walkthrough assembled from actual captured application states. It is not a continuous screen recording. Source aerial images, screenshots, exported analysis, chart, subtitles and narration script are included. ffprobe confirmed the MP4 duration.
+The original, pre-rebrand demo video is a 160-second, captioned silent walkthrough assembled from actual captured application states. It is not a continuous screen recording. Source aerial images, screenshots, exported analysis, chart, subtitles and narration script are included. ffprobe confirmed the MP4 duration.
 
 ## Limits
 

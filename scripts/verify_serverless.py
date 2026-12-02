@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 
 os.environ['VERCEL'] = '1'
-os.environ['SOLARSHIFT_CPU'] = '1'
+os.environ['HARNESS_THE_SKY_CPU'] = '1'
 
 from fastapi.testclient import TestClient
 from backend.app import app
