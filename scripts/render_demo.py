@@ -18,7 +18,7 @@ def chart():
         r=data['roofs'][key]
         a.plot(t,r['power_series'],label=f"{key} · {r['capacity_kwp']:.1f} kWp · {r['daily_kwh']:.1f} kWh/day",color=color,lw=2.3)
         b.plot(t,np.array(r['shade_series'])*100,label=key,color=color,lw=1.8)
-    a.set_title('SolarShift / a calculated clear-sky day',loc='left',fontsize=19,pad=17);a.set_ylabel('Estimated power (kW)');a.legend(frameon=False,labelcolor='#cddbc2');a.grid(alpha=.12)
+    a.set_title('Harness the Sky / a calculated clear-sky day',loc='left',fontsize=19,pad=17);a.set_ylabel('Estimated power (kW)');a.legend(frameon=False,labelcolor='#cddbc2');a.grid(alpha=.12)
     b.set_ylabel('Sample points shaded (%)');b.set_xlabel('Local hour · June 21, 2026 · America/Los_Angeles');b.set_xlim(0,24);b.set_ylim(0,100);b.set_xticks(range(0,25,3));b.grid(alpha=.12)
     fig.savefig(ASSETS/'day-profile.png',dpi=150);plt.close(fig)
 
@@ -35,7 +35,7 @@ def render():
     concat=ROOT/'runtime'/'demo-concat.txt'
     concat.write_text(''.join(f"file '{p.as_posix()}'\nduration {d:.8f}\n" for p,d in sequence)+f"file '{sequence[-1][0].as_posix()}'\n",encoding='utf-8')
     subtitles=[
-      (0,15,'SOLARSHIFT\nTurn any rooftop into solar intelligence.'),
+      (0,15,'HARNESS THE SKY\nTurn any rooftop into solar intelligence.'),
       (15,30,'Real aerial pixels → pretrained RF-DETR building masks\nCaptured from the running application.'),
       (30,48,'Roof area, estimated capacity and clear-sky daily energy\nAll calculated from the detected geometry and editable assumptions.'),
       (48,73,'Move through a real computed solar day.\nSun direction, shadows, irradiance and rooftop power change together.'),
@@ -43,15 +43,15 @@ def render():
       (85,105,'Review the geometry. Drag vertices or add a manual region.\nHeight, scale and roof tilt are assumptions that users can correct.'),
       (105,125,'Compare total generation and kWh per installed kWp.\nLarger roofs and better exposure answer different planning questions.'),
       (125,145,'NREL solar position + Ineichen irradiance + geometric shadows.\nPreliminary clear-sky planning; weather and unknown structures are excluded.'),
-      (145,160,'Real segmentation. Editable geometry. Solar physics.\ngithub.com/Planetech0071/SolarShift'),
+      (145,160,'Real segmentation. Editable geometry. Solar physics.\ngithub.com/Planetech0071/harness-the-sky'),
     ]
     def stamp(seconds):return f'{seconds//3600:02}:{seconds//60%60:02}:{seconds%60:02},000'
-    srt=ASSETS/'SolarShift-demo.srt'
+    srt=ASSETS/'harness-the-sky-demo.srt'
     srt.write_text('\n'.join(f'{i}\n{stamp(a)} --> {stamp(b)}\n{text}\n' for i,(a,b,text) in enumerate(subtitles,1)),encoding='utf-8')
     # Run inside asset directory to keep subtitle filter paths portable and avoid drive-colon escaping.
-    vf="scale=1920:940:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:0:color=0x101510,setsar=1,subtitles=SolarShift-demo.srt:force_style='FontName=Arial,FontSize=20,PrimaryColour=&H00E4F0D8,OutlineColour=&H00101510,BorderStyle=1,Outline=1,Alignment=2,MarginV=26'"
-    command=['ffmpeg','-hide_banner','-loglevel','warning','-y','-f','concat','-safe','0','-i',str(concat),'-vf',vf,'-t','160','-r','24','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(ASSETS/'SolarShift-demo.mp4')]
+    vf="scale=1920:940:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:0:color=0x101510,setsar=1,subtitles=harness-the-sky-demo.srt:force_style='FontName=Arial,FontSize=20,PrimaryColour=&H00E4F0D8,OutlineColour=&H00101510,BorderStyle=1,Outline=1,Alignment=2,MarginV=26'"
+    command=['ffmpeg','-hide_banner','-loglevel','warning','-y','-f','concat','-safe','0','-i',str(concat),'-vf',vf,'-t','160','-r','24','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(ASSETS/'harness-the-sky-demo.mp4')]
     subprocess.run(command,cwd=ASSETS,check=True)
-    print('Rendered actual UI walkthrough:',ASSETS/'SolarShift-demo.mp4',flush=True)
+    print('Rendered actual UI walkthrough:',ASSETS/'harness-the-sky-demo.mp4',flush=True)
 
 if __name__=='__main__':chart();render()
