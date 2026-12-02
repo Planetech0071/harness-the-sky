@@ -1,4 +1,4 @@
-# SolarShift
+# Harness the Sky
 
 **Turn any rooftop into solar intelligence.**
 
@@ -6,7 +6,7 @@ Team: Planetech0071 — solo developer.
 
 ## One-paragraph description
 
-SolarShift turns overhead photographs into an interactive first look at rooftop solar potential. A pretrained RF-DETR model produces real pixel-level building masks; geometric processing turns them into editable polygons. Users set scale and height assumptions, then move through a day of sunlight calculated with pvlib. Roof-level shadow sampling updates power, heatmaps and comparisons. The result connects an ordinary image to a transparent renewable-energy planning scenario, without paid AI APIs or invented annual production.
+Harness the Sky turns overhead photographs into an interactive first look at rooftop solar potential. A pretrained RF-DETR model produces real pixel-level building masks; geometric processing turns them into editable polygons. Users set scale and height assumptions, then move through a day of sunlight calculated with pvlib. Roof-level shadow sampling updates power, heatmaps and comparisons. The result connects an ordinary image to a transparent renewable-energy planning scenario, without paid AI APIs or invented annual production.
 
 ## Inspiration
 
@@ -18,7 +18,7 @@ The core question was: what if a photograph could become a small solar laborator
 
 ## What it does
 
-SolarShift accepts JPG, PNG and WEBP images, including two public-domain USGS samples. It detects roof candidates, outlines their masks and lets users select or correct them. Location, timezone, date, north direction and scale connect the image to a solar scenario. Heights, panel tilt, coverage and efficiency are editable. Users can drag boundary vertices, add manual roofs/canopy/obstacles, calibrate scale from a known distance, compare roofs and export the complete analysis as JSON.
+Harness the Sky accepts JPG, PNG and WEBP images, including two public-domain USGS samples. It detects roof candidates, outlines their masks and lets users select or correct them. Location, timezone, date, north direction and scale connect the image to a solar scenario. Heights, panel tilt, coverage and efficiency are editable. Users can drag boundary vertices, add manual roofs/canopy/obstacles, calibrate scale from a known distance, compare roofs and export the complete analysis as JSON.
 
 The day slider changes sun elevation and azimuth, projected shadows, sample exposure, mean panel irradiance and current power. A full-day curve and clear-sky kWh estimate summarize each roof. Nighttime production is zero.
 
@@ -26,7 +26,7 @@ The day slider changes sun elevation and azimuth, projected shadows, sample expo
 
 Python and FastAPI serve the interface and analysis endpoints. PyTorch and Hugging Face Transformers run a pinned Apache-licensed RF-DETR building segmentation model on CUDA when available, with CPU fallback. OpenCV traces masks and identifies color-based vegetation candidates. Shapely handles polygon geometry; NumPy and pandas handle sampling and time series. pvlib provides solar position and irradiance. The browser uses modular JavaScript, Canvas, SVG, HTML and CSS, with no frontend build step.
 
-OpenAI Codex assisted implementation, research, debugging, documentation and interface verification. All original SolarShift code was created during this build; pretrained weights and dependencies predate it and are credited separately. No model was trained from scratch.
+OpenAI Codex assisted implementation, research, debugging, documentation and interface verification. All original Harness the Sky code was created during this build; pretrained weights and dependencies predate it and are credited separately. No model was trained from scratch.
 
 ## Computer vision architecture
 
